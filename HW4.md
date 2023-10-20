@@ -32,7 +32,13 @@
 Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
 * 핵심 구현 내용
-    * nav 부분
+    * nav 부분 <br>
+      navigationController 의 navigationBar를 사용.<br>
+      navigationItem의 title에 searchBar 할당.<br>
+      navigationItem의 right에 mic UIImage 를 담은 UIBarButtonItem 할당.<br>
+      title 과 right을 한 부분처럼 보이게 감싸기 위해, 기존 searchBar의 background를 죽이고, nav의 layer에 background와 cornerRadius를 줌.<br>
+
+
     * tableview 부분
 
 
