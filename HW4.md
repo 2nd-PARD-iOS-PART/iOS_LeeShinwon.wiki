@@ -1,6 +1,7 @@
 <h1> Netflix clone coding </h1>
 
 <h2>개발 일자</h2>
+<br>
 2023.10.07 ~ 2023.10.21
 <br><br>
 
