@@ -15,7 +15,8 @@
 
 
 <br><br>
-> **1. Search 페이지 구현**
+> **1. Search 페이지 구현** <br>
+> 드라마, 영화 항목을 검색할 수 있는 페이지. 인기 서칭 목록이 기본으로 뜸.
 * 코드 상, 구현 파일 위치 <br>
 Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
@@ -74,8 +75,10 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
       ```
       <br><br>
 
-      **tableView 의 모든 것(헤더 제외)** <br><br>
+      <br>
       <img width="342" alt="image" src="https://github.com/2nd-PARD-iOS-PART/iOS_LeeShinwon/assets/82192923/2d7c30f2-14ea-4b24-9781-f924fe14b7d0"> <br><br><br>
+
+      **tableView 의 모든 것(헤더 제외)** <br><br>
       [tableView 위치 및 cell 연결 설정] <br>
 
       ```
@@ -176,13 +179,52 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
       }()
 
       ```
+ 
+      [cell 에 넣어줄 데이터 선언]
+      ```
+      func configuration(with image: UIImage, name: String){
+        leftImageView.image = image
+        label.text = name
+        print(image, name)
+      }
+      ```
+
+      [cell 3개 UIView 위치 설정]
+      ```
+      private func setUpcomponent(){
+        leftImageView.translatesAutoresizingMaskIntoConstraints = false
+        label.translatesAutoresizingMaskIntoConstraints = false
+        button.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            leftImageView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            leftImageView.leftAnchor.constraint(equalTo: contentView.leftAnchor),
+            leftImageView.widthAnchor.constraint(equalToConstant: 128),
+            leftImageView.heightAnchor.constraint(equalToConstant: 83)
+            
+        ])
+        
+        NSLayoutConstraint.activate([
+            //label.topAnchor.constraint(equalTo: contentView.topAnchor),
+            label.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            label.leftAnchor.constraint(equalTo: leftImageView.rightAnchor, constant: 20),
+        ])
+
+        NSLayoutConstraint.activate([
+            button.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            button.rightAnchor.constraint(equalTo: contentView.rightAnchor, constant: -20),
+        ])
+        
+      }
+      ```
 
 
 
 
-<br>
+<br><br><br>
 
 > **2. Downloads 페이지 구현**<br>
+> 사용자가 다운로드한 항목이 뜸. 다운로드한 항목이 없다면, 기본 화면을 보여줌.
 
 
 <br><br>
