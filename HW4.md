@@ -21,6 +21,7 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
 * 핵심 구현 내용
     * **nav 부분** <br>
+      <img width="341" alt="image" src="https://github.com/2nd-PARD-iOS-PART/iOS_LeeShinwon/assets/82192923/4fe5d942-10aa-4d7f-8b23-3df1ee5267af"> <br>
       navigationController 의 navigationBar를 사용.<br>
       navigationItem의 title에 searchBar 할당.<br>
       navigationItem의 right에 mic UIImage 를 담은 UIBarButtonItem 할당.<br>
@@ -54,7 +55,10 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
 
     * **tableview 부분** <br>
-      tableView 헤더 설정
+      [tableView 헤더 설정]
+      
+      <img width="341" alt="image" src="https://github.com/2nd-PARD-iOS-PART/iOS_LeeShinwon/assets/82192923/e02923b4-8046-497d-8124-68fff14a09de"> <br>
+
       ```
       //tableView의 header 설정
       func setHeader(){
@@ -68,8 +72,12 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
         tableView.tableHeaderView = header
       }
       ```
+      <br><br>
 
-      tableView 위치 및 cell 연결 설정
+      **tableView 의 모든 것(헤더 제외)** <br><br>
+      <img width="342" alt="image" src="https://github.com/2nd-PARD-iOS-PART/iOS_LeeShinwon/assets/82192923/2d7c30f2-14ea-4b24-9781-f924fe14b7d0"> <br><br><br>
+      [tableView 위치 및 cell 연결 설정] <br>
+
       ```
       //tableView 위치 및 cell 연결설정
       func setTableView(){
@@ -92,7 +100,7 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
       ```
 
-      tableView 양식 설정
+      [tableView 양식 설정]
       ```
       //필수: tableView 양식 설정
       extension SearchViewController: UITableViewDataSource, UITableViewDelegate{
@@ -136,10 +144,38 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
       ```
 
-      tableView cell 설정<br>
-      각 셀은 왼쪽부터 UIImageView, UIButton, UILabel 순서로 구성됨.
-      사진의 경우, 크기 설정이 되어 있어야 하고, 3가지 UIView 들 또한 각각의 위치가 정해져 있음.
-      configuration 함수로 각 cell이 받을 데이터 항목을 설정해두어야 함.
+      **tableView cell 설정의 모든 것**<br>
+      각 셀은 왼쪽부터 UIImageView, UIButton, UILabel 순서로 구성됨.<br>
+      사진의 경우, 크기 설정이 되어 있어야 하고, 3가지 UIView 들 또한 각각의 위치가 정해져 있음.<br>
+      configuration 함수로 각 cell이 받을 데이터 항목을 설정해두어야 함.<br>
+
+      [cell 의 UIView 선언]
+      ```
+      let label:UILabel = {
+        let label = UILabel()
+        label.textAlignment = .left
+        label.textColor = .white
+        label.font = UIFont.systemFont(ofSize: 16)
+        
+        return label
+      }()
+    
+      let button:UIButton = {
+        let button = UIButton()
+        button.setImage(UIImage(systemName: "play.fill"), for: .normal)
+        
+        button.tintColor = .white
+        return button
+      }()
+    
+      let leftImageView: UIImageView = {
+        let image = UIImageView()
+        image.contentMode = .scaleToFill
+        image.clipsToBounds = true
+        return image
+      }()
+
+      ```
 
 
 
