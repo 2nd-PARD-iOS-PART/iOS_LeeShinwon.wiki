@@ -136,8 +136,11 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
       ```
 
-      tableView cell 설정
-      각 셀은 
+      tableView cell 설정<br>
+      각 셀은 왼쪽부터 UIImageView, UIButton, UILabel 순서로 구성됨.
+      사진의 경우, 크기 설정이 되어 있어야 하고, 3가지 UIView 들 또한 각각의 위치가 정해져 있음.
+      configuration 함수로 각 cell이 받을 데이터 항목을 설정해두어야 함.
+
 
 
 
