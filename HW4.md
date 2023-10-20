@@ -32,7 +32,7 @@
 Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
 
 * 핵심 구현 내용
-    * nav 부분 <br>
+    * **nav 부분** <br>
       navigationController 의 navigationBar를 사용.<br>
       navigationItem의 title에 searchBar 할당.<br>
       navigationItem의 right에 mic UIImage 를 담은 UIBarButtonItem 할당.<br>
@@ -60,10 +60,9 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
         navigationController?.navigationBar.layer.cornerRadius = 5
     
         //navigationController?.navigationBar.layer.borderWidth = 10
-        //navigationController?.navigationBar.layer.borderColor = UIColor.white.cgColor}
-
-     
-    ```
+        //navigationController?.navigationBar.layer.borderColor = UIColor.white.cgColor
+      }
+      ```
 
 
     * tableview 부분
