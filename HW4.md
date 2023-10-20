@@ -37,6 +37,33 @@ Controller>SearchViewController, Views>SearchTableViewCell, Model>Search
       navigationItem의 title에 searchBar 할당.<br>
       navigationItem의 right에 mic UIImage 를 담은 UIBarButtonItem 할당.<br>
       title 과 right을 한 부분처럼 보이게 감싸기 위해, 기존 searchBar의 background를 죽이고, nav의 layer에 background와 cornerRadius를 줌.<br>
+      
+      ```swift:Controller> SearchViewController.swift
+      func makeSearchBar(){
+        //class 내부 상단에 searchBar 선언
+        
+        //searchBar
+        searchBar.placeholder = "Search for a show, movie, genre, etc"
+        searchBar.searchTextField.backgroundColor = UIColor.clear
+        
+        //mic icon button
+        let imageConfig = UIImage.SymbolConfiguration(pointSize: 13, weight: .regular)
+        let mic = UIBarButtonItem(image: UIImage(systemName: "mic.fill", withConfiguration: imageConfig), style: .plain, target: self, action: nil)
+        mic.tintColor = .white
+        
+        //navigationItem으로 searchBar, mic 할당
+        navigationItem.rightBarButtonItem = mic
+        navigationItem.titleView = searchBar
+      
+        //navigationItem 감싸서 하나처럼 보이게 하기
+        navigationController?.navigationBar.layer.backgroundColor = UIColor(red: 32/255, green: 32/255, blue: 32/255, alpha: 1).cgColor
+        navigationController?.navigationBar.layer.cornerRadius = 5
+    
+        //navigationController?.navigationBar.layer.borderWidth = 10
+        //navigationController?.navigationBar.layer.borderColor = UIColor.white.cgColor}
+
+     
+    ```
 
 
     * tableview 부분
