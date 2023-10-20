@@ -1,2 +1,2 @@
-## NETFLIX clone coding 2
+## Netflix clone coding 2
 
